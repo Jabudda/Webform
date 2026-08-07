@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Housing Assistance Inquiry</title>
+  <style>
+    :root {
+      --bg: #f7f4f8;
+      --surface: #ffffff;
+      --surface-soft: #fbf9fc;
+      --ink: #252032;
+      --muted: #6d6676;
+      --brand: #6e4d7f;
+      --brand-dark: #533762;
+      --brand-soft: #eee6f2;
+      --border: #ddd5e2;
+      --success: #2f6b55;
+      --warning-bg: #fff7e8;
+      --warning-border: #e7c87b;
+      --focus: #2c6bed;
+      --shadow: 0 14px 34px rgba(41, 30, 50, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(110, 77, 127, 0.09), transparent 34%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    a { color: var(--brand-dark); }
+
+    .site-shell {
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0 56px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 24px;
+    }
+
+    .hero-card,
+    .availability-card,
+    .form-card,
+    .success-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      right: -80px;
+      top: -90px;
+      background: var(--brand-soft);
+      z-index: 0;
+    }
+
+    .hero-card > * { position: relative; z-index: 1; }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      margin-bottom: 14px;
+    }
+
+    h1, h2, h3 { line-height: 1.18; }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3.35rem);
+      max-width: 760px;
+    }
+
+    .hero-card p {
+      margin: 0;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .availability-card {
+      padding: 28px;
+      background: linear-gradient(155deg, #765286, #5b3d6a);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .availability-card .big-number {
+      font-size: 3.25rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .availability-card p {
+      margin: 0;
+      opacity: .92;
+    }
+
+    .availability-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .availability-pills span {
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: .86rem;
+    }
+
+    .safety-note {
+      margin: 0 0 24px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: #5c4b22;
+    }
+
+    .safety-note strong {
+      display: block;
+      margin-bottom: 2px;
+      color: #4d3e1b;
+    }
+
+    .form-card { overflow: hidden; }
+
+    .progress-wrap {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+
+    .progress {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: #e9e4ec;
+      overflow: hidden;
+    }
+
+    .progress > div {
+      width: 25%;
+      height: 100%;
+      background: var(--brand);
+      transition: width .25s ease;
+    }
+
+    form { padding: 30px; }
+
+    .step[hidden] { display: none !important; }
+
+    .step h2 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+    }
+
+    .section-intro {
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .field { margin-bottom: 18px; }
+
+    .field.full { grid-column: 1 / -1; }
+
+    label,
+    legend {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 7px;
+      font-size: .95rem;
+    }
+
+    .hint {
+      display: block;
+      font-size: .84rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .optional {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: .85em;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid #cfc6d5;
+      border-radius: 11px;
+      background: #fff;
+      color: var(--ink);
+      padding: 12px 13px;
+      font: inherit;
+      min-height: 48px;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus,
+    button:focus-visible {
+      outline: 3px solid rgba(44, 107, 237, .25);
+      outline-offset: 2px;
+      border-color: var(--focus);
+    }
+
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0 0 20px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .choice {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .choice input {
+      width: auto;
+      min-height: 0;
+      margin-top: 3px;
+      accent-color: var(--brand);
+    }
+
+    .choice span {
+      display: block;
+    }
+
+    .choice small {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 24px 0;
+    }
+
+    .privacy-box {
+      padding: 18px;
+      border-radius: 14px;
+      background: #f4f0f6;
+      border: 1px solid #ded3e4;
+      margin-bottom: 20px;
+    }
+
+    .privacy-box h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .privacy-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 11px;
+      min-height: 48px;
+      padding: 12px 18px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--brand-dark); }
+
+    .btn-secondary {
+      background: #eee9f1;
+      color: var(--brand-dark);
+    }
+
+    .review {
+      display: grid;
+      gap: 14px;
+    }
+
+    .review-section {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px;
+      background: var(--surface-soft);
+    }
+
+    .review-section h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: minmax(130px, .45fr) 1fr;
+      gap: 7px 14px;
+      font-size: .93rem;
+    }
+
+    .review-grid dt {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .review-grid dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .consent-row {
+      margin-top: 22px;
+    }
+
+    .consent-row .choice {
+      background: #fff;
+    }
+
+    .success-card {
+      padding: 36px;
+      text-align: center;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      background: #e6f2ec;
+      color: var(--success);
+      font-size: 1.75rem;
+      font-weight: 900;
+    }
+
+    .reference {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #f2edf4;
+      color: var(--brand-dark);
+      font-weight: 800;
+      letter-spacing: .02em;
+    }
+
+    .dev-note {
+      margin-top: 22px;
+      padding: 16px;
+      border-radius: 13px;
+      background: #f0f5ff;
+      border: 1px solid #c9d8ff;
+      color: #29436f;
+      font-size: .9rem;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .hp-field {
+      position: absolute !important;
+      left: -10000px !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+    }
+
+    @media (max-width: 760px) {
+      .site-shell {
+        width: min(100% - 20px, 1100px);
+        padding-top: 18px;
+      }
+
+      .hero,
+      .grid,
+      .choice-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card,
+      .availability-card,
+      form {
+        padding: 22px;
+      }
+
+      .review-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .review-grid dd {
+        margin-bottom: 8px;
+      }
+
+      .actions {
+        flex-direction: column-reverse;
+      }
+
+      .actions button {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="site-shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-card">
+        <div class="eyebrow">Housing Support • Confidential Inquiry</div>
+        <h1 id="page-title">Housing Assistance Inquiry</h1>
+        <p>
+          Please share only the information needed for our team to understand your housing needs.
+          You can leave optional questions blank.
+        </p>
+      </div>
+
+      <aside class="availability-card" aria-label="Housing availability overview">
+        <div class="big-number">10</div>
+        <strong>Housing units in the program</strong>
+        <p>Unit availability may change and submitting an inquiry does not guarantee placement.</p>
+        <div class="availability-pills" aria-label="Unit sizes">
+          <span>1 Bedroom</span>
+          <span>2 Bedroom</span>
+          <span>3 Bedroom</span>
+        </div>
+      </aside>
+    </section>
+
+    <aside class="safety-note">
+      <strong>Your safety comes first.</strong>
+      If using this device or receiving a call, text, or email could put you at risk, tell us the safest
+      way to contact you below. If you are in immediate danger, contact your local emergency services.
+    </aside>
+
+    <section class="form-card" id="formCard">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="stepLabel">Step 1 of 4 — Your Information</span>
+          <span id="percentLabel">25%</span>
+        </div>
+        <div class="progress" aria-hidden="true">
+          <div id="progressBar"></div>
+        </div>
+      </div>
+
+      <!--
+        PRODUCTION NOTE:
+        This prototype intentionally does not email data by itself.
+        Replace action="#" with a secure WordPress/PHP endpoint and process the submission server-side.
+
+        Recommended WordPress production controls:
+        - HTTPS
+        - WordPress nonce / CSRF protection
+        - Server-side validation and sanitization
+        - Honeypot + rate limiting / anti-spam
+        - wp_mail() or an authenticated SMTP provider
+        - Do not store sensitive submissions unless there is a documented need
+        - Restrict mailbox access to authorized staff
+      -->
+
+      <form id="housingForm" action="#" method="post" novalidate>
+        <!-- Honeypot anti-spam field. Keep hidden from human users. -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <section class="step" data-step="1">
+          <h2>Your Information</h2>
+          <p class="section-intro">
+            We only ask for the contact information needed to follow up about your inquiry.
+          </p>
+
+          <div class="grid">
+            <div class="field">
+              <label for="firstName">First Name *</label>
+              <input id="firstName" name="first_name" type="text" autocomplete="given-name" required />
+            </div>
+
+            <div class="field">
+              <label for="lastName">Last Name *</label>
+              <input id="lastName" name="last_name" type="text" autocomplete="family-name" required />
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone Number *</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address <span class="optional">(optional)</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" />
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>What is the safest way for us to contact you? *</legend>
+            <div class="choice-grid">
+              <label class="choice">
+                <input type="radio" name="preferred_contact" value="Phone call" required />
+                <span>Phone call</span>
+              </label>
+
+              <label class="choice">
+                <input type="radio" name="preferred_contact" value="Text message" />
+                <span>Text message</span>
+              </label>
+
+              <label class="choice">
+                <input type="radio" name="preferred_contact" value="Email" />
+                <span>Email</span>
+              </label>
+
+              <label class="choice">
+                <input type="radio" name="preferred_contact" value="Please ask me first" />
+                <span>Please ask me first</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="grid">
+            <div class="field">
+              <label for="voicemail">Is it safe to leave a voicemail? *</label>
+              <select id="voicemail" name="safe_voicemail" required>
+                <option value="">Please select</option>
+                <option>Yes</option>
+                <option>No</option>
+                <option>Only if no organization name is used</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="identify">May we identify our organization? *</label>
+              <select id="identify" name="identify_organization" required>
+                <option value="">Please select</option>
+                <option>Yes</option>
+                <option>No</option>
+                <option>Please ask me first</option>
+              </select>
+              <span class="hint">This applies to voicemail, text, or email subject lines.</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <span></span>
+            <button type="button" class="btn-primary next">Continue</button>
+          </div>
+        </section>
+
+        <section class="step" data-step="2" hidden>
+          <h2>Household Information</h2>
+          <p class="section-intro">
+            These details help staff understand what unit size may be appropriate.
+          </p>
+
+          <div class="grid">
+            <div class="field">
+              <label for="adults">Number of adults *</label>
+              <select id="adults" name="adults" required>
+                <option value="">Please select</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4+</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="children">Number of children *</label>
+              <select id="children" name="children" required>
+                <option value="">Please select</option>
+                <option>0</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4+</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="householdSize">Total number of people who would live in the unit *</label>
+              <select id="householdSize" name="household_size" required>
+                <option value="">Please select</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6+</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="accessibility">
+                Accessibility or accommodation needs <span class="optional">(optional)</span>
+              </label>
+              <textarea
+                id="accessibility"
+                name="accessibility_needs"
+                placeholder="Only share information you would like staff to consider when discussing housing options."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn-secondary back">Back</button>
+            <button type="button" class="btn-primary next">Continue</button>
+          </div>
+        </section>
+
+        <section class="step" data-step="3" hidden>
+          <h2>Housing Needs</h2>
+          <p class="section-intro">
+            Tell us what type of housing you are seeking and how soon you may need it.
+          </p>
+
+          <fieldset>
+            <legend>Preferred unit size *</legend>
+            <div class="choice-grid">
+              <label class="choice">
+                <input type="radio" name="bedrooms" value="1 Bedroom" required />
+                <span>1 Bedroom</span>
+              </label>
+
+              <label class="choice">
+                <input type="radio" name="bedrooms" value="2 Bedroom" />
+                <span>2 Bedroom</span>
+              </label>
+
+              <label class="choice">
+                <input type="radio" name="bedrooms" value="3 Bedroom" />
+                <span>3 Bedroom</span>
+              </label>
+
+              <label class="choice">
+                <input type="radio" name="bedrooms" value="Not sure" />
+                <span>Not sure <small>Staff can help discuss options</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="grid">
+            <div class="field">
+              <label for="livingSituation">Current living situation *</label>
+              <select id="livingSituation" name="living_situation" required>
+                <option value="">Please select</option>
+                <option>Temporary housing</option>
+                <option>Staying with family or friends</option>
+                <option>Emergency shelter</option>
+                <option>Hotel or motel</option>
+                <option>Currently without stable housing</option>
+                <option>Current housing is ending soon</option>
+                <option>Other</option>
+                <option>Prefer not to say</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="moveTime">When are you hoping to move? *</label>
+              <select id="moveTime" name="move_timeframe" required>
+                <option value="">Please select</option>
+                <option>Immediately</option>
+                <option>Within 30 days</option>
+                <option>Within 60 days</option>
+                <option>Within 90 days</option>
+                <option>More than 90 days</option>
+                <option>Just gathering information</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="referralOrg">
+                Referring organization <span class="optional">(optional)</span>
+              </label>
+              <input id="referralOrg" name="referral_organization" type="text" />
+            </div>
+
+            <div class="field">
+              <label for="caseworker">
+                Caseworker or contact person <span class="optional">(optional)</span>
+              </label>
+              <input id="caseworker" name="caseworker" type="text" />
+            </div>
+
+            <div class="field full">
+              <label for="notes">
+                Anything else you would like us to know? <span class="optional">(optional)</span>
+              </label>
+              <textarea
+                id="notes"
+                name="additional_information"
+                maxlength="1500"
+                placeholder="Please share only what you are comfortable sharing. Do not include Social Security numbers, banking information, or detailed medical information."
+              ></textarea>
+              <span class="hint">Maximum 1,500 characters.</span>
+            </div>
+          </div>
+
+          <div class="privacy-box">
+            <h3>Please do not submit highly sensitive information</h3>
+            <p>
+              This initial inquiry is intended to help staff determine next steps. Please do not include
+              Social Security numbers, financial account information, immigration documents, detailed
+              medical records, or detailed descriptions of abuse in this form.
+            </p>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn-secondary back">Back</button>
+            <button type="button" class="btn-primary next">Review Inquiry</button>
+          </div>
+        </section>
+
+        <section class="step" data-step="4" hidden>
+          <h2>Review & Submit</h2>
+          <p class="section-intro">
+            Review the information below before submitting your housing inquiry.
+          </p>
+
+          <div id="review" class="review" aria-live="polite"></div>
+
+          <div class="consent-row">
+            <label class="choice">
+              <input id="consent" type="checkbox" name="consent" required />
+              <span>
+                I understand that submitting this inquiry does not guarantee housing availability,
+                eligibility, or placement.
+              </span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn-secondary back">Back</button>
+            <button type="submit" class="btn-primary">Submit Housing Inquiry</button>
+          </div>
+
+          <div class="dev-note">
+            <strong>Prototype behavior:</strong> The Submit button demonstrates the applicant experience
+            and generates an inquiry reference on screen. It does not transmit or email data until a
+            secure WordPress/PHP processing endpoint is connected.
+          </div>
+        </section>
+      </form>
+    </section>
+
+    <section class="success-card" id="successCard" hidden aria-live="polite">
+      <div class="success-icon">✓</div>
+      <h2>Your inquiry has been received</h2>
+      <p>
+        Thank you. A member of the housing team will review the information you provided and follow up
+        using the contact method you selected.
+      </p>
+      <div class="reference" id="referenceNumber"></div>
+      <p class="hint">
+        In the production version, this reference can also be included in the staff email notification.
+      </p>
+    </section>
+
+    <footer class="footer">
+      Prototype for review • No information entered into this demo is transmitted or stored.
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const form = document.getElementById("housingForm");
+      const formCard = document.getElementById("formCard");
+      const successCard = document.getElementById("successCard");
+      const steps = Array.from(document.querySelectorAll(".step"));
+      const stepLabel = document.getElementById("stepLabel");
+      const percentLabel = document.getElementById("percentLabel");
+      const progressBar = document.getElementById("progressBar");
+      const review = document.getElementById("review");
+      let currentStep = 1;
+
+      const titles = {
+        1: "Your Information",
+        2: "Household Information",
+        3: "Housing Needs",
+        4: "Review & Submit"
+      };
+
+      function showStep(step) {
+        currentStep = step;
+        steps.forEach(section => {
+          section.hidden = Number(section.dataset.step) !== step;
+        });
+
+        const percent = step * 25;
+        stepLabel.textContent = `Step ${step} of 4 — ${titles[step]}`;
+        percentLabel.textContent = `${percent}%`;
+        progressBar.style.width = `${percent}%`;
+
+        if (step === 4) populateReview();
+
+        formCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function validateStep(step) {
+        const section = steps.find(s => Number(s.dataset.step) === step);
+        const required = Array.from(section.querySelectorAll("[required]"));
+
+        for (const field of required) {
+          if (field.type === "radio") {
+            const group = section.querySelectorAll(`input[name="${field.name}"]`);
+            const checked = Array.from(group).some(input => input.checked);
+            if (!checked) {
+              field.setCustomValidity("Please select an option.");
+              field.reportValidity();
+              field.setCustomValidity("");
+              return false;
+            }
+          } else if (!field.checkValidity()) {
+            field.reportValidity();
+            return false;
+          }
+        }
+
+        return true;
+      }
+
+      document.querySelectorAll(".next").forEach(button => {
+        button.addEventListener("click", () => {
+          if (validateStep(currentStep)) {
+            showStep(Math.min(4, currentStep + 1));
+          }
+        });
+      });
+
+      document.querySelectorAll(".back").forEach(button => {
+        button.addEventListener("click", () => showStep(Math.max(1, currentStep - 1)));
+      });
+
+      function value(name, fallback = "Not provided") {
+        const field = form.elements[name];
+        if (!field) return fallback;
+
+        if (field instanceof RadioNodeList) {
+          return field.value || fallback;
+        }
+
+        return field.value?.trim() || fallback;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      function reviewSection(title, rows) {
+        const items = rows.map(([label, val]) => `
+          <dt>${escapeHtml(label)}</dt>
+          <dd>${escapeHtml(val)}</dd>
+        `).join("");
+
+        return `
+          <section class="review-section">
+            <h3>${escapeHtml(title)}</h3>
+            <dl class="review-grid">${items}</dl>
+          </section>
+        `;
+      }
+
+      function populateReview() {
+        review.innerHTML =
+          reviewSection("Contact", [
+            ["Name", `${value("first_name", "")} ${value("last_name", "")}`.trim()],
+            ["Phone", value("phone")],
+            ["Email", value("email")],
+            ["Preferred contact", value("preferred_contact")],
+            ["Safe voicemail", value("safe_voicemail")],
+            ["Identify organization", value("identify_organization")]
+          ]) +
+          reviewSection("Household", [
+            ["Adults", value("adults")],
+            ["Children", value("children")],
+            ["Total household size", value("household_size")],
+            ["Accessibility needs", value("accessibility_needs")]
+          ]) +
+          reviewSection("Housing", [
+            ["Preferred unit", value("bedrooms")],
+            ["Living situation", value("living_situation")],
+            ["Move timeframe", value("move_timeframe")],
+            ["Referring organization", value("referral_organization")],
+            ["Caseworker / contact", value("caseworker")],
+            ["Additional information", value("additional_information")]
+          ]);
+      }
+
+      function generateReference() {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        const dd = String(now.getDate()).padStart(2, "0");
+        const random = Math.floor(100 + Math.random() * 900);
+        return `HI-${yyyy}${mm}${dd}-${random}`;
+      }
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+
+        if (value("website", "") !== "") return; // honeypot
+
+        if (!validateStep(4)) return;
+
+        const ref = generateReference();
+        document.getElementById("referenceNumber").textContent = `Inquiry Reference: ${ref}`;
+
+        formCard.hidden = true;
+        successCard.hidden = false;
+        successCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      showStep(1);
+    })();
+  </script>
+</body>
+</html>
